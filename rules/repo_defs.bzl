@@ -273,28 +273,6 @@ python311_compat = repository_rule(
     implementation = _python311_compat_impl,
 )
 
-def _flatbuffers_repo_impl(rctx):
-    rctx.download_and_extract(
-        url = ["https://github.com/google/flatbuffers/archive/v23.5.26.tar.gz"],
-        sha256 = "1cce06b17cddd896b6d73cc047e36a254fb8df4d7ea18a46acf16c4c0cd3f3f3",
-        stripPrefix = "flatbuffers-23.5.26",
-    )
-    rctx.delete("BUILD.bazel")
-    rctx.delete("BUILD")
-    rctx.symlink(
-        Label("@tflite_micro//third_party/flatbuffers:BUILD.oss"),
-        "BUILD.bazel",
-    )
-    rctx.delete("build_defs.bzl")
-    rctx.symlink(
-        Label("@tflite_micro//third_party/flatbuffers:build_defs.bzl"),
-        "build_defs.bzl",
-    )
-
-flatbuffers_repo = repository_rule(
-    implementation = _flatbuffers_repo_impl,
-)
-
 def define_tflite_repos():
     """Defines TensorFlow Lite Micro and its dependencies."""
     maybe(
@@ -305,67 +283,78 @@ def define_tflite_repos():
     maybe(
         http_archive,
         name = "tflite_micro",
-        url = "https://github.com/tensorflow/tflite-micro/archive/b75c6ff4e2270047f2b48fa01f833c8101c31f43.zip",
-        sha256 = "ac3e675b71c55529a32d19a8cf0912413c1d1b9a551512e2665883a1666fb0ba",
-        strip_prefix = "tflite-micro-b75c6ff4e2270047f2b48fa01f833c8101c31f43",
+        url = "https://github.com/tensorflow/tflite-micro/archive/8efacb0447638d7a29bae947526d27535a4bd1e2.zip",
+        sha256 = "c0ec2b40e85c1ad3c148cfcd54193f00b47635fd53b22c0be24049195001c54b",
+        strip_prefix = "tflite-micro-8efacb0447638d7a29bae947526d27535a4bd1e2",
         patches = [
             "@coralnpu_hw//third_party/tflite-micro:Tflite-Micro-CoralNPU-integration.patch",
             "@coralnpu_hw//third_party/tflite-micro:0001-Remove-xtensa-and-hifi-kernels.patch",
         ],
         patch_args = ["-p1"],
     )
-
+ 
     maybe(
         http_archive,
         name = "hedron_compile_commands",
-        sha256 = "bacabfe758676fdc19e4bea7c4a3ac99c7e7378d259a9f1054d341c6a6b44ff6",
-        strip_prefix = "bazel-compile-commands-extractor-1266d6a25314d165ca78d0061d3399e909b7920e",
-        url = "https://github.com/hedronvision/bazel-compile-commands-extractor/archive/1266d6a25314d165ca78d0061d3399e909b7920e.tar.gz",
+        sha256 = "0c91d5b8f07d521e1906ef5018fa23162437e9bd35458e878332402bfe49cd58",
+        strip_prefix = "bazel-compile-commands-extractor-482d587fe26611a28d268902f6174b29fffe5a9e",
+        url = "https://github.com/helly25/bazel-compile-commands-extractor/archive/482d587fe26611a28d268902f6174b29fffe5a9e.tar.gz",
     )
 
-    maybe(
-        flatbuffers_repo,
+    http_archive(
         name = "flatbuffers",
+        sha256 = "9102253214dea6ae10c2ac966ea1ed2155d22202390b532d1dea64935c518ada",
+        strip_prefix = "flatbuffers-25.9.23",
+        urls = ["https://github.com/google/flatbuffers/archive/refs/tags/v25.9.23.tar.gz"],
     )
-
-    maybe(
-        http_archive,
-        name = "gemmlowp",
-        sha256 = "43146e6f56cb5218a8caaab6b5d1601a083f1f31c06ff474a4378a7d35be9cfb",
-        strip_prefix = "gemmlowp-fda83bdc38b118cc6b56753bd540caa49e570745",
-        urls = [
-            "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/gemmlowp/archive/fda83bdc38b118cc6b56753bd540caa49e570745.zip",
-            "https://github.com/google/gemmlowp/archive/fda83bdc38b118cc6b56753bd540caa49e570745.zip",
-        ],
-        patches = ["@tflite_micro//third_party/gemmlowp:remove-pthreads-as-default.patch"],
-        patch_args = ["-p1"],
-    )
-
-    maybe(
-        http_archive,
-        name = "ruy",
-        sha256 = "da5ec0cc07472bdb21589b0b51c8f3d7f75d2ed6230b794912adf213838d289a",
-        strip_prefix = "ruy-54774a7a2cf85963777289193629d4bd42de4a59",
-        urls = [
-            "https://storage.googleapis.com/mirror.tensorflow.org/github.com/google/ruy/archive/54774a7a2cf85963777289193629d4bd42de4a59.zip",
-            "https://github.com/google/ruy/archive/54774a7a2cf85963777289193629d4bd42de4a59.zip",
-        ],
-        build_file = "@tflite_micro//third_party/ruy:BUILD",
-        patches = ["@tflite_micro//third_party/ruy:remove-pthreads-as-default.patch"],
-        patch_args = ["-p1"],
-    )
-
-    maybe(
-        http_archive,
+    
+    http_archive(
         name = "kissfft",
-        strip_prefix = "kissfft-130",
-        sha256 = "ac2259f84e372a582270ed7c7b709d02e6ca9c7206e40bb58de6ef77f6474872",
+        build_file = "@tflite_micro//third_party/kissfft:kissfft.BUILD",
+        sha256 = "205a8f6a448ef12b091f8ac6a514b5091bb5f6b0b543431ed75f673116cf5cbf",
+        strip_prefix = "kissfft-131.2.0",
+        urls = ["https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz"],
+    )
+
+
+def define_litert_lm_repos():
+    """Defines LiteRT-LM (google-ai-edge/LiteRT-LM)."""
+    maybe(
+        http_archive,
+        name = "litert_lm",
+        strip_prefix = "LiteRT-LM-7a03724cece417f1724c923b3d527b4319730841",
+        sha256 = "3317c6786fd2d164817a38bdc6a54e4b6a565a27b44cb3a40eada545406623df",
         urls = [
-            "https://github.com/mborgerding/kissfft/archive/refs/tags/v130.zip",
+            "https://github.com/google-ai-edge/LiteRT-LM/archive/7a03724cece417f1724c923b3d527b4319730841.tar.gz",
         ],
-        build_file = "@tflite_micro//third_party/kissfft:BUILD.bazel",
-        patches = ["@tflite_micro//third_party/kissfft:kissfft.patch"],
-        patch_args = ["-p1"],
+    )
+
+
+def define_litert_repos():
+    """Defines LiteRT (google-ai-edge/LiteRT) C++ runtime headers/libraries.
+
+    This uses a local BUILD overlay for the minimal litert/cc targets needed by
+    CoralNPU examples. The overlay avoids evaluating LiteRT's full BUILD graph
+    (which requires @org_tensorflow, @ml_drift, @SafeInt, Dawn/WebGPU, etc.).
+    """
+    maybe(
+        http_archive,
+        name = "litert",
+        # Pin to the LiteRT ref compatible with the LiteRT-LM revision you use.
+        # LiteRT-LM v0.19.1 (7a03724) may expect a different LiteRT ref than the
+        # local LiteRT-LM checkout; verify against that LiteRT-LM release.
+        urls = [
+            "https://github.com/google-ai-edge/LiteRT/archive/d30595a09f74b4c4c4f669eafeb26928a92deb5a.tar.gz",
+        ],
+        sha256 = "<LITERT_SHA256>",
+        strip_prefix = "LiteRT-d30595a09f74b4c4c4f669eafeb26928a92deb5a",
+        build_file = "@coralnpu_hw//third_party/litert:BUILD.bazel",
+        patch_cmds = [
+            # Overlay per-package BUILD files for the labels referenced by
+            # tests/npusim_examples/BUILD. http_archive's build_file replaces the
+            # root BUILD only; subpackages still need BUILD files.
+            "mkdir -p litert/cc/options",
+        ],
     )
 
 def define_fpga_repos():
