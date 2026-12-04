@@ -3,7 +3,7 @@
 
 #include "sw/opt/litert-micro/pooling.h"
 #include "sw/utils/utils.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/pooling.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/pooling.h"
 
 extern "C" {
 int32_t input_dims[4] __attribute__((section(".data"))) = {0};
@@ -40,7 +40,7 @@ __attribute__((used, retain)) void run_ref() {
   params.quantized_activation_max = params_activation_max;
 
   uint64_t start = mcycle_read();
-  tflite::reference_integer_ops::MaxPool(params, tflite::RuntimeShape(4, input_dims), input_data,
+  tflite::micro::reference_integer_ops::MaxPool(params, tflite::RuntimeShape(4, input_dims), input_data,
                                          tflite::RuntimeShape(4, output_dims), output_data_ref);
   ref_cycles = mcycle_read() - start;
   heartbeat  = 0x12;

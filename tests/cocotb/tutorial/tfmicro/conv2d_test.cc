@@ -15,7 +15,7 @@
 #include <cstdint>
 
 #include "sw/opt/litert-micro/conv.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/conv.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/conv.h"
 
 namespace {
 constexpr size_t kMaxOutDepth   = 48;
@@ -90,7 +90,7 @@ void prep() {
 
 extern "C" {
 __attribute__((used, retain)) void run_ref() {
-  tflite::reference_integer_ops::ConvPerChannel(
+  tflite::micro::reference_integer_ops::ConvPerChannel(
       params, output_multiplier, output_shift, input_shape_, input_data, filter_shape_, filter_data,
       bias_shape_, bias_data, output_shape_, output_data);
 }

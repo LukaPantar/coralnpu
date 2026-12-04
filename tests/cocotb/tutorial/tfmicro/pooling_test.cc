@@ -17,7 +17,7 @@
 #include <cstdint>
 
 #include "sw/utils/utils.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/pooling.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/pooling.h"
 
 namespace {
 constexpr size_t kMaxOutDepth = 256;
@@ -63,7 +63,7 @@ void prep() {
 extern "C" {
 __attribute__((used, retain)) void run_ref() {
   uint64_t start = mcycle_read();
-  tflite::reference_integer_ops::MaxPool(params, input_shape_, input_data, output_shape_,
+  tflite::micro::reference_integer_ops::MaxPool(params, input_shape_, input_data, output_shape_,
                                          output_data);
   ref_cycles = mcycle_read() - start;
 }

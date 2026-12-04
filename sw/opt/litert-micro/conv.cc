@@ -23,9 +23,8 @@
 #include "sw/opt/litert-micro/accumulator_util.h"
 #include "sw/opt/litert-micro/memory_util.h"
 #include "sw/opt/rvv_opt.h"
-#include "tensorflow/lite/kernels/internal/common.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/conv.h"
-#include "tensorflow/lite/kernels/kernel_util.h"
+#include "tensorflow/lite/micro/kernels/internal/common.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/conv.h"
 #include "tensorflow/lite/micro/kernels/kernel_util.h"
 #ifdef USE_TFLM_COMPRESSION
 #error "USE_TFLM_COMPRESSION is not supported"
@@ -1239,7 +1238,7 @@ void ConvPerChannel(const ConvParams &params, const OpDataConvCustom &data,
   } else {
     MicroPrintf("Fallback kernel: fh=%d fw=%d id=%d od=%d oh=%d ow=%d", filter_height, filter_width,
                 input_depth, output_depth, output_shape.Dims(1), output_shape.Dims(2));
-    tflite::reference_integer_ops::ConvPerChannel(
+    tflite::micro::reference_integer_ops::ConvPerChannel(
         params, output_multiplier, output_shift, input_shape, input_data, filter_shape, filter_data,
         bias_shape, bias_data, output_shape, output_data);
   }

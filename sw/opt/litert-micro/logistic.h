@@ -15,9 +15,8 @@
 #ifndef SW_OPT_LITERT_MICRO_LOGISTIC_H_
 #define SW_OPT_LITERT_MICRO_LOGISTIC_H_
 
-#include "tensorflow/lite/c/common.h"
-#include "tensorflow/lite/micro/kernels/logistic.h"
 #include "tensorflow/lite/micro/micro_common.h"
+#include "tensorflow/lite/micro/kernels/logistic.h"
 
 namespace coralnpu_v2::opt::litert_micro {
 

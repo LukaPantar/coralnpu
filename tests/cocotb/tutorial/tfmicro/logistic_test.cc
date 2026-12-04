@@ -17,7 +17,7 @@
 #include <cstdint>
 
 #include "sw/utils/utils.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/logistic.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/logistic.h"
 
 extern "C" {
 int32_t input_zero_point __attribute__((section(".data")));
@@ -37,7 +37,7 @@ int8_t debug_lut[256] __attribute__((section(".data")));
 
 __attribute__((used, retain)) void run_ref() {
   uint64_t start = mcycle_read();
-  tflite::reference_integer_ops::Logistic(input_zero_point, input_range_radius, input_multiplier,
+  tflite::micro::reference_integer_ops::Logistic(input_zero_point, input_range_radius, input_multiplier,
                                           input_left_shift, input_size, input_data, output_data);
   ref_cycles = mcycle_read() - start;
 }

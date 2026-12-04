@@ -19,8 +19,8 @@
 #include <algorithm>
 #include <cstdint>
 
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/logistic.h"
-#include "tensorflow/lite/kernels/internal/tensor_ctypes.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/logistic.h"
+#include "tensorflow/lite/micro/kernels/internal/tensor_ctypes.h"
 #include "tensorflow/lite/micro/kernels/kernel_util.h"
 #include "tensorflow/lite/micro/kernels/logistic.h"
 #include "tensorflow/lite/micro/kernels/micro_ops.h"
@@ -36,7 +36,7 @@ void LogisticInit(int32_t input_zero_point, int32_t input_range_radius, int32_t 
                   int32_t input_left_shift) {
   for (int i = 0; i < 256; ++i) {
     int8_t input_val = static_cast<int8_t>(i);
-    tflite::reference_integer_ops::Logistic(input_zero_point, input_range_radius, input_multiplier,
+    tflite::micro::reference_integer_ops::Logistic(input_zero_point, input_range_radius, input_multiplier,
                                             input_left_shift, 1, &input_val, &lut[i]);
   }
   lut_initialized = true;

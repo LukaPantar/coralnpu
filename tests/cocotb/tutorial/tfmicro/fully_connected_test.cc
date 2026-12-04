@@ -17,7 +17,7 @@
 #include <cstdint>
 
 #include "sw/utils/utils.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/fully_connected.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/fully_connected.h"
 
 namespace {
 constexpr size_t kMaxDepth = 1024;
@@ -77,7 +77,7 @@ void prep() {
 
 __attribute__((used, retain)) void run_ref() {
   uint64_t start = mcycle_read();
-  tflite::reference_integer_ops::FullyConnected(params, input_shape_, input_data, filter_shape_,
+  tflite::micro::reference_integer_ops::FullyConnected(params, input_shape_, input_data, filter_shape_,
                                                 filter_data, bias_shape_, bias_data, output_shape_,
                                                 output_data);
   ref_cycles = mcycle_read() - start;

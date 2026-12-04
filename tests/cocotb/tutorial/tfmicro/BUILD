@@ -56,6 +56,13 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
+cc_library(
+    name = "gemma3_270m_it_int8_lib",
+    srcs = ["gemma3_270m_it_int8_cc"],
+    hdrs = ["gemma3_270m_it_int8_h"],
+    visibility = ["//visibility:public"],
+)
+
 generate_cc_arrays(
     name = "mobilenet_v1_025_partial_layers_cc",
     src = "models/mobilenet_v1_025_partial_layers.tflite",
@@ -78,6 +85,18 @@ generate_cc_arrays(
     name = "mobilenet_v1_025_224_int8_dummy_h",
     src = "models/mobilenet_v1_0.25_224_int8_dummy.tflite",
     out = "mobilenet_v1_025_224_int8_dummy.h",
+)
+
+generate_cc_arrays(
+    name = "gemma3_270m_it_int8_cc",
+    src = "models/gemma3_270m_it_int8.tflite",
+    out = "gemma3_270m_it_int8.cc",
+)
+
+generate_cc_arrays(
+    name = "gemma3_270m_it_int8_h",
+    src = "models/gemma3_270m_it_int8.tflite",
+    out = "gemma3_270m_it_int8.h",
 )
 
 # BEGIN_TESTCASES_FOR_running_tflite
@@ -123,7 +142,7 @@ coralnpu_v2_binary(
     itcm_size_kbytes = 1024,  # Highmem
     deps = [
         "//sw/opt/litert-micro:depthwise_conv",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
@@ -194,7 +213,7 @@ coralnpu_v2_binary(
     itcm_size_kbytes = 1024,  # Highmem
     deps = [
         "//sw/opt/litert-micro:conv",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
@@ -245,7 +264,7 @@ coralnpu_v2_binary(
     deps = [
         "//sw/opt/litert-micro:pooling",
         "//sw/utils",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
@@ -288,7 +307,7 @@ coralnpu_v2_binary(
     deps = [
         "//sw/opt/litert-micro:fully_connected",
         "//sw/utils",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
@@ -323,7 +342,7 @@ coralnpu_v2_binary(
     deps = [
         "//sw/opt/litert-micro:logistic",
         "//sw/utils",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 

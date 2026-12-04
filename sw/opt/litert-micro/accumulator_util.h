@@ -21,7 +21,7 @@
 #include <cstdint>
 #include <limits>
 
-#include "tensorflow/lite/kernels/internal/common.h"
+#include "tensorflow/lite/micro/kernels/internal/common.h"
 
 #if TFLITE_SINGLE_ROUNDING
 #error "TFLITE_SINGLE_ROUNDING is not supported"

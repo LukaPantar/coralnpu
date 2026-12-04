@@ -5,7 +5,7 @@
 #include <cstring>
 
 #include "sw/utils/utils.h"
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/conv.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/conv.h"
 #include "tensorflow/lite/micro/kernels/conv.h"
 
 using namespace coralnpu_v2::opt::litert_micro;
@@ -75,7 +75,7 @@ __attribute__((used, retain)) void run_ref() {
   params.quantized_activation_max = params_activation_max;
 
   uint64_t start = mcycle_read();
-  tflite::reference_integer_ops::ConvPerChannel(
+  tflite::micro::reference_integer_ops::ConvPerChannel(
       params, per_channel_multiplier, per_channel_shift, tflite::RuntimeShape(4, input_dims),
       input_data, tflite::RuntimeShape(4, filter_dims), filter_data,
       tflite::RuntimeShape(4, bias_dims), bias_data, tflite::RuntimeShape(4, output_dims),

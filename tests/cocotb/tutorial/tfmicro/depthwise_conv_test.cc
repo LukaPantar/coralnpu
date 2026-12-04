@@ -16,7 +16,7 @@
 
 #include <cstdint>
 
-#include "tensorflow/lite/kernels/internal/reference/integer_ops/depthwise_conv.h"
+#include "tensorflow/lite/micro/kernels/internal/reference/integer_ops/depthwise_conv.h"
 
 namespace {
 constexpr size_t kMaxOutDepth   = 256;
@@ -124,7 +124,7 @@ void prep() {
 
 extern "C" {
 __attribute__((used, retain)) void run_ref() {
-  tflite::reference_integer_ops::DepthwiseConvPerChannel(
+  tflite::micro::reference_integer_ops::DepthwiseConvPerChannel(
       params, output_multiplier, output_shift, input_shape_, input_data, filter_shape_, filter_data,
       bias_shape_, bias_data, output_shape_, output_data);
 }

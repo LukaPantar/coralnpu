@@ -18,7 +18,7 @@
 #include <cstring>
 #include <memory>
 
-#include "tensorflow/lite/kernels/internal/compatibility.h"
+#include "tensorflow/lite/micro/kernels/internal/compatibility.h"
 #include "tensorflow/lite/micro/kernels/conv.h"
 
 namespace coralnpu_v2::opt::litert_micro {

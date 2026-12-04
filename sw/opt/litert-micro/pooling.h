@@ -15,7 +15,7 @@
 #ifndef SW_OPT_LITERT_MICRO_POOLING_H_
 #define SW_OPT_LITERT_MICRO_POOLING_H_
 
-#include "tensorflow/lite/c/common.h"
+#include "tensorflow/lite/micro/micro_common.h"
 #include "tensorflow/lite/micro/kernels/pooling.h"
 
 namespace coralnpu_v2::opt::litert_micro {
