@@ -14,6 +14,9 @@ __stack_size = STACK_SIZE;
 __stack_shift = 7;
 __boot_hart = 0;
 
+DDR_MODEL_DATA_SIZE = DEFINED(__ddr_model_data_size__) ? __ddr_model_data_size__ : @@DDR_MODEL_DATA_SIZE@@;
+DDR_MODEL_BSS_SIZE = DEFINED(__ddr_model_bss_size__) ? __ddr_model_bss_size__ : @@DDR_MODEL_BSS_SIZE@@;
+
 ENTRY(_start)
 
 SECTIONS {
@@ -141,6 +144,8 @@ SECTIONS {
     /* DDR data here */
     .ddr_data : ALIGN(16) {
       __ddr_data_start__ = .;
+      *(.ddr_model_data)
+      . = __ddr_data_start__ + DDR_MODEL_DATA_SIZE;
       *(.ddr_data)
       *(.ddr_data.*)
       *(.cnidoom.wad)
@@ -150,6 +155,8 @@ SECTIONS {
 
     .ddr_bss (NOLOAD) : ALIGN(16) {
       __ddr_bss_start__ = .;
+      *(ddr_model_bss)
+      . = __ddr_bss_start__ + DDR_MODEL_BSS_SIZE;
       *(.ddr_bss)
       *(.ddr_bss.*)
       __ddr_bss_end__ = .;
