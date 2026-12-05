@@ -111,6 +111,7 @@ def _coralnpu_v2_binary_impl(ctx):
         user_compile_flags = ctx.attr.copts,
         defines = ctx.attr.defines,
     )
+
     linking_outputs = cc_common.link(
         name = "{}.elf".format(ctx.label.name),
         actions = ctx.actions,
@@ -120,6 +121,7 @@ def _coralnpu_v2_binary_impl(ctx):
         linking_contexts = linking_contexts,
         user_link_flags = ctx.attr.linkopts + [
             "-Wl,-T,{}".format(ctx.file.linker_script.path),
+            "-Wl,-Map,{}.map".format(ctx.label.name),
         ],
         additional_inputs = depset([ctx.file.linker_script] + ctx.files.linker_script_includes),
         output_type = "executable",
@@ -172,6 +174,7 @@ def _coralnpu_v2_binary_impl(ctx):
                 "-binary",
                 "-range-pad",
                 str(word_size // 8),
+                "--big",
                 "-o",
                 out_vmem.path,
                 "-vmem",
@@ -231,6 +234,8 @@ def coralnpu_v2_binary(
         stack_size_bytes = 128,
         heap_size = "",
         heap_location = "DTCM",
+        ddr_model_data_size_kbytes = 0,
+        ddr_model_bss_size_kbytes = 0,
         enable_vmem = True,
         crt = None,
         **kwargs):
@@ -249,6 +254,8 @@ def coralnpu_v2_binary(
       stack_size_bytes: Size of stack in bytes.
       heap_size: Size of heap (e.g. "1K", "128M").
       heap_location: Memory region for heap ("DTCM", "EXTMEM", "DDR").
+      ddr_model_data_size_kbytes: Size of the DDR model data region in KBytes.
+      ddr_model_bss_size_kbytes: Size of the DDR model BSS region in KBytes.
       enable_vmem: Whether to generate a VMEM file.
       crt: Optional label for custom CRT. If not provided, uses default CRT.
       **kwargs: Additional arguments forward to cc_binary.
@@ -275,19 +282,25 @@ def coralnpu_v2_binary(
         _DEFAULT_STACK_SIZE_BYTES = 128
         _DEFAULT_HEAP_SIZE = ""
         _DEFAULT_HEAP_LOCATION = "DTCM"
+        _DEFAULT_DDR_MODEL_DATA_SIZE_KBYTES = 0
+        _DEFAULT_DDR_MODEL_BSS_SIZE_KBYTES = 0
 
         linker_script_suffix = ""
         if itcm_size_kbytes != _DEFAULT_ITCM_SIZE_KBYTES or \
            dtcm_size_kbytes != _DEFAULT_DTCM_SIZE_KBYTES or \
            stack_size_bytes != _DEFAULT_STACK_SIZE_BYTES or \
            heap_size != _DEFAULT_HEAP_SIZE or \
-           heap_location != _DEFAULT_HEAP_LOCATION:
-            linker_script_suffix = "_ITCM%dKB_DTCM%dKB_STACK%d_HEAP%s%s" % (
+           heap_location != _DEFAULT_HEAP_LOCATION or \
+           ddr_model_data_size_kbytes != _DEFAULT_DDR_MODEL_DATA_SIZE_KBYTES or \
+           ddr_model_bss_size_kbytes != _DEFAULT_DDR_MODEL_BSS_SIZE_KBYTES:
+            linker_script_suffix = "_ITCM%dKB_DTCM%dKB_STACK%d_HEAP%s%s_DDRDATA%dKB_DDRBSS%dKB" % (
                 itcm_size_kbytes,
                 dtcm_size_kbytes,
                 stack_size_bytes,
                 heap_size,
                 heap_location,
+                ddr_model_data_size_kbytes,
+                ddr_model_bss_size_kbytes,
             )
 
         linker_script_name = name + linker_script_suffix + "_linker_script"
@@ -302,6 +315,8 @@ def coralnpu_v2_binary(
             stack_size_bytes = stack_size_bytes,
             heap_size = heap_size,
             heap_location = heap_location,
+            ddr_model_data_size_kbytes = ddr_model_data_size_kbytes,
+            ddr_model_bss_size_kbytes = ddr_model_bss_size_kbytes,
         )
         linker_script = ":" + linker_script_output_file
 
