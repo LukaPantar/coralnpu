@@ -21,7 +21,7 @@ cc_library(
     hdrs = ["memory_util.h"],
     target_compatible_with = ["//platforms/cpu:coralnpu_v2"],
     deps = [
-        "@tflite_micro//tensorflow/lite/kernels/internal:compatibility",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:compatibility",
     ],
 )
 
@@ -30,7 +30,7 @@ cc_library(
     hdrs = ["accumulator_util.h"],
     target_compatible_with = ["//platforms/cpu:coralnpu_v2"],
     deps = [
-        "@tflite_micro//tensorflow/lite/kernels/internal:compatibility",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:compatibility",
     ],
 )
 
@@ -60,7 +60,7 @@ cc_library(
         ":accumulator_util",
         ":memory_util",
         "//sw/opt:rvv_opt",
-        "@tflite_micro//tensorflow/lite/kernels/internal:common",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:common",
         "@tflite_micro//tensorflow/lite/micro:op_resolvers",
     ],
 )
@@ -71,7 +71,7 @@ cc_library(
     hdrs = ["pooling.h"],
     target_compatible_with = ["//platforms/cpu:coralnpu_v2"],
     deps = [
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
         "@tflite_micro//tensorflow/lite/micro:op_resolvers",
         "@tflite_micro//tensorflow/lite/micro/kernels:micro_ops",
     ],
@@ -84,7 +84,7 @@ cc_library(
     target_compatible_with = ["//platforms/cpu:coralnpu_v2"],
     deps = [
         ":accumulator_util",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
         "@tflite_micro//tensorflow/lite/micro:op_resolvers",
         "@tflite_micro//tensorflow/lite/micro/kernels:micro_ops",
     ],
@@ -96,7 +96,7 @@ cc_library(
     hdrs = ["logistic.h"],
     target_compatible_with = ["//platforms/cpu:coralnpu_v2"],
     deps = [
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
         "@tflite_micro//tensorflow/lite/micro:op_resolvers",
         "@tflite_micro//tensorflow/lite/micro/kernels:micro_ops",
     ],

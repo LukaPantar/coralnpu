@@ -26,7 +26,7 @@ coralnpu_v2_binary(
     deps = [
         "//sw/opt/litert-micro:pooling",
         "//sw/utils",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
@@ -38,7 +38,7 @@ coralnpu_v2_binary(
     deps = [
         "//sw/opt/litert-micro:conv",
         "//sw/utils",
-        "@tflite_micro//tensorflow/lite/kernels/internal:reference_base",
+        "@tflite_micro//tensorflow/lite/micro/kernels/internal:reference_base",
     ],
 )
 
