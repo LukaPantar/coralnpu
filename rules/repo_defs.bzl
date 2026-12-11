@@ -316,6 +316,20 @@ def define_tflite_repos():
         urls = ["https://github.com/mborgerding/kissfft/archive/refs/tags/131.2.0.tar.gz"],
     )
 
+    maybe(
+        http_archive,
+        name = "sentencepiece_src",
+        urls = ["https://github.com/google/sentencepiece/archive/refs/tags/v0.2.3.tar.gz"],
+        sha256 = "aeabf9b2ae1a77cda6e721ab1fb9f6e44b8ba4ddb8d7343dc5b02aec70fab324",
+        strip_prefix = "sentencepiece-0.2.3",
+        build_file = "@coralnpu_hw//third_party/sentencepiece:sentencepiece_lite.BUILD",
+        patch_cmds = [
+            "rm lite/BUILD.bazel",
+            # The header uses intptr_t without including it (fails with newlib).
+            "sed -i '/#include <memory>/i #include <stdint.h>' lite/sentencepiece_lite.h",
+        ],
+    )
+
 
 def define_litert_lm_repos():
     """Defines LiteRT-LM (google-ai-edge/LiteRT-LM)."""

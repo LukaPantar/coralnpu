@@ -1,3 +1,15 @@
+diff --git a/tensorflow/lite/micro/examples/hello_world/models/BUILD b/tensorflow/lite/micro/examples/hello_world/models/BUILD
+--- a/tensorflow/lite/micro/examples/hello_world/models/BUILD
++++ b/tensorflow/lite/micro/examples/hello_world/models/BUILD
+@@ -11,6 +11,7 @@ exports_files(
+         "hello_world_int8.tflite",
+     ],
+     visibility = [
+         "//tensorflow/lite/micro/examples/hello_world:__subpackages__",
++        "//visibility:public",
+     ],
+ )
+ 
 diff --git a/tensorflow/lite/micro/tools/BUILD b/tensorflow/lite/micro/tools/BUILD
 index ab27665b..9851de82 100644
 --- a/tensorflow/lite/micro/tools/BUILD

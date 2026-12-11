@@ -176,6 +176,7 @@ use_repo(
     "riscv-tests",
     "riscv_isa_sim",
     "rules_hdl",
+    "sentencepiece_src",
     "srecord",
     "svdpi_h_file",
     "synthesis_internal",
