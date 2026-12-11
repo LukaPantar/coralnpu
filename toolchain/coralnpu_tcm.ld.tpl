@@ -16,6 +16,7 @@ __boot_hart = 0;
 
 DDR_MODEL_DATA_SIZE = DEFINED(__ddr_model_data_size__) ? __ddr_model_data_size__ : @@DDR_MODEL_DATA_SIZE@@;
 DDR_MODEL_BSS_SIZE = DEFINED(__ddr_model_bss_size__) ? __ddr_model_bss_size__ : @@DDR_MODEL_BSS_SIZE@@;
+DDR_TOKENIZER_DATA_SIZE = DEFINED(__ddr_tokenizer_data_size__) ? __ddr_tokenizer_data_size__ : @@DDR_TOKENIZER_DATA_SIZE@@;
 
 ENTRY(_start)
 
@@ -145,7 +146,11 @@ SECTIONS {
     .ddr_data : ALIGN(16) {
       __ddr_data_start__ = .;
       *(.ddr_model_data)
-      . = __ddr_data_start__ + DDR_MODEL_DATA_SIZE;
+      . = ALIGN(16);
+      . = MAX(., __ddr_data_start__ + DDR_MODEL_DATA_SIZE);
+      *(.ddr_tokenizer_data)
+      . = ALIGN(16);
+      . = MAX(., __ddr_data_start__ + DDR_MODEL_DATA_SIZE + DDR_TOKENIZER_DATA_SIZE);
       *(.ddr_data)
       *(.ddr_data.*)
       *(.cnidoom.wad)
@@ -155,8 +160,9 @@ SECTIONS {
 
     .ddr_bss (NOLOAD) : ALIGN(16) {
       __ddr_bss_start__ = .;
-      *(ddr_model_bss)
-      . = __ddr_bss_start__ + DDR_MODEL_BSS_SIZE;
+      *(.ddr_model_bss)
+      . = ALIGN(16);
+      . = MAX(., __ddr_bss_start__ + DDR_MODEL_BSS_SIZE);
       *(.ddr_bss)
       *(.ddr_bss.*)
       __ddr_bss_end__ = .;

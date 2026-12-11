@@ -36,6 +36,7 @@ def _generate_linker_script_impl(ctx):
     heap_size = ctx.attr.heap_size
     ddr_model_data_size = ctx.attr.ddr_model_data_size_kbytes if ctx.attr.ddr_model_data_size_kbytes else 0
     ddr_model_bss_size = ctx.attr.ddr_model_bss_size_kbytes if ctx.attr.ddr_model_bss_size_kbytes else 0
+    ddr_tokenizer_data_size = ctx.attr.ddr_tokenizer_data_size_kbytes if ctx.attr.ddr_tokenizer_data_size_kbytes else 0
 
     # Logic to determine heap and stack sizing.
     # If heap is in DTCM and no size is specified, use the "remainder" logic.
@@ -58,6 +59,7 @@ def _generate_linker_script_impl(ctx):
         "@@STACK_START_SPEC@@": stack_start_spec,
         "@@DDR_MODEL_DATA_SIZE@@": str(ddr_model_data_size) + "K",
         "@@DDR_MODEL_BSS_SIZE@@": str(ddr_model_bss_size) + "K",
+        "@@DDR_TOKENIZER_DATA_SIZE@@": str(ddr_tokenizer_data_size) + "K",
     }
 
     ctx.actions.expand_template(
@@ -78,5 +80,6 @@ generate_linker_script = rule(
         "heap_location": attr.string(default = "DTCM"),
         "ddr_model_data_size_kbytes": attr.int(default = 0),
         "ddr_model_bss_size_kbytes": attr.int(default = 0),
+        "ddr_tokenizer_data_size_kbytes": attr.int(default = 0),
     },
 )

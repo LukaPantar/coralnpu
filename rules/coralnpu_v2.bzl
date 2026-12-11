@@ -236,6 +236,7 @@ def coralnpu_v2_binary(
         heap_location = "DTCM",
         ddr_model_data_size_kbytes = 0,
         ddr_model_bss_size_kbytes = 0,
+        ddr_tokenizer_data_size_kbytes = 0,
         enable_vmem = True,
         crt = None,
         **kwargs):
@@ -251,11 +252,14 @@ def coralnpu_v2_binary(
       semihosting: Enable htif-style semihosting
       itcm_size_kbytes: Size of ITCM in KBytes.
       dtcm_size_kbytes: Size of DTCM in KBytes.
+      word_size: word size.
+      linker_script: path to the linker script.
       stack_size_bytes: Size of stack in bytes.
       heap_size: Size of heap (e.g. "1K", "128M").
       heap_location: Memory region for heap ("DTCM", "EXTMEM", "DDR").
       ddr_model_data_size_kbytes: Size of the DDR model data region in KBytes.
       ddr_model_bss_size_kbytes: Size of the DDR model BSS region in KBytes.
+      ddr_tokenizer_data_size_kbytes: Size of the DDR tokenizer data region in KBytes.
       enable_vmem: Whether to generate a VMEM file.
       crt: Optional label for custom CRT. If not provided, uses default CRT.
       **kwargs: Additional arguments forward to cc_binary.
@@ -284,6 +288,7 @@ def coralnpu_v2_binary(
         _DEFAULT_HEAP_LOCATION = "DTCM"
         _DEFAULT_DDR_MODEL_DATA_SIZE_KBYTES = 0
         _DEFAULT_DDR_MODEL_BSS_SIZE_KBYTES = 0
+        _DEFAULT_DDR_TOKENIZER_DATA_SIZE_KBYTES = 0
 
         linker_script_suffix = ""
         if itcm_size_kbytes != _DEFAULT_ITCM_SIZE_KBYTES or \
@@ -292,8 +297,9 @@ def coralnpu_v2_binary(
            heap_size != _DEFAULT_HEAP_SIZE or \
            heap_location != _DEFAULT_HEAP_LOCATION or \
            ddr_model_data_size_kbytes != _DEFAULT_DDR_MODEL_DATA_SIZE_KBYTES or \
-           ddr_model_bss_size_kbytes != _DEFAULT_DDR_MODEL_BSS_SIZE_KBYTES:
-            linker_script_suffix = "_ITCM%dKB_DTCM%dKB_STACK%d_HEAP%s%s_DDRDATA%dKB_DDRBSS%dKB" % (
+           ddr_model_bss_size_kbytes != _DEFAULT_DDR_MODEL_BSS_SIZE_KBYTES or \
+           ddr_tokenizer_data_size_kbytes != _DEFAULT_DDR_TOKENIZER_DATA_SIZE_KBYTES:
+            linker_script_suffix = "_ITCM%dKB_DTCM%dKB_STACK%d_HEAP%s%s_DDRDATA%dKB_DDRBSS%dKB_DDRTOK%dKB" % (
                 itcm_size_kbytes,
                 dtcm_size_kbytes,
                 stack_size_bytes,
@@ -301,6 +307,7 @@ def coralnpu_v2_binary(
                 heap_location,
                 ddr_model_data_size_kbytes,
                 ddr_model_bss_size_kbytes,
+                ddr_tokenizer_data_size_kbytes,
             )
 
         linker_script_name = name + linker_script_suffix + "_linker_script"
@@ -317,6 +324,7 @@ def coralnpu_v2_binary(
             heap_location = heap_location,
             ddr_model_data_size_kbytes = ddr_model_data_size_kbytes,
             ddr_model_bss_size_kbytes = ddr_model_bss_size_kbytes,
+            ddr_tokenizer_data_size_kbytes = ddr_tokenizer_data_size_kbytes,
         )
         linker_script = ":" + linker_script_output_file
 
