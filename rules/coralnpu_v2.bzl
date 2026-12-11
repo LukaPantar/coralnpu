@@ -112,6 +112,8 @@ def _coralnpu_v2_binary_impl(ctx):
         defines = ctx.attr.defines,
     )
 
+    map_file = ctx.actions.declare_file("{}.elf.map".format(ctx.label.name))
+
     linking_outputs = cc_common.link(
         name = "{}.elf".format(ctx.label.name),
         actions = ctx.actions,
@@ -121,9 +123,9 @@ def _coralnpu_v2_binary_impl(ctx):
         linking_contexts = linking_contexts,
         user_link_flags = ctx.attr.linkopts + [
             "-Wl,-T,{}".format(ctx.file.linker_script.path),
-            "-Wl,-Map,{}.map".format(ctx.label.name),
         ],
         additional_inputs = depset([ctx.file.linker_script] + ctx.files.linker_script_includes),
+        additional_outputs = [map_file],
         output_type = "executable",
     )
 
@@ -183,11 +185,12 @@ def _coralnpu_v2_binary_impl(ctx):
             mnemonic = "SrecCat",
         )
 
-    all_outputs = [linking_outputs.executable, out_bin]
+    all_outputs = [linking_outputs.executable, out_bin, map_file]
     output_groups = {
         "all_files": depset(all_outputs),
         "elf_file": depset([linking_outputs.executable]),
         "bin_file": depset([out_bin]),
+        "map_file": depset([map_file]),
     }
     if out_vmem:
         all_outputs.append(out_vmem)
@@ -358,6 +361,13 @@ def coralnpu_v2_binary(
         name = "{}.bin".format(name),
         srcs = [name],
         output_group = "bin_file",
+        tags = tags,
+    )
+
+    native.filegroup(
+        name = "{}.map".format(name),
+        srcs = [name],
+        output_group = "map_file",
         tags = tags,
     )
 
