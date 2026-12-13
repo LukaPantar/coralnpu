@@ -63,6 +63,15 @@ cc_library(
     visibility = ["//visibility:public"],
 )
 
+filegroup(
+    name = "gemma3_270m_model_and_tokenizer",
+    srcs = [
+        "models/SP_Tokenizer.spm.fb",
+        "models/gemma3_270m_it_int8.tflite",
+    ],
+    visibility = ["//visibility:public"],
+)
+
 generate_cc_arrays(
     name = "mobilenet_v1_025_partial_layers_cc",
     src = "models/mobilenet_v1_025_partial_layers.tflite",

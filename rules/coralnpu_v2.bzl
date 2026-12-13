@@ -123,6 +123,7 @@ def _coralnpu_v2_binary_impl(ctx):
         linking_contexts = linking_contexts,
         user_link_flags = ctx.attr.linkopts + [
             "-Wl,-T,{}".format(ctx.file.linker_script.path),
+            "-Wl,-Map={}".format(map_file.path),
         ],
         additional_inputs = depset([ctx.file.linker_script] + ctx.files.linker_script_includes),
         additional_outputs = [map_file],
